@@ -1,0 +1,114 @@
+# ---------------------------------------------------------------------------
+# Microbiome Intelligence — ignore rules
+#
+# Purpose:
+#   Keep secrets, patient-adjacent data, sequencing files, model artifacts and
+#   generated analysis output out of version control.
+#
+# Design decisions:
+#   Raw sequencing data is large and often licence-restricted, so it lives
+#   outside the repository entirely — only manifests and checksums are tracked.
+#   Pipeline work directories (Nextflow/Snakemake) and QIIME 2 artifacts are
+#   reproducible output, so they are ignored rather than committed.
+# ---------------------------------------------------------------------------
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Data — never commit raw or restricted datasets.
+# Only manifests, checksums and retrieval instructions belong in Git.
+# ---------------------------------------------------------------------------
+data/
+raw/
+processed/
+interim/
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+*.bam
+*.bai
+*.sam
+*.cram
+*.vcf
+*.vcf.gz
+*.bcf
+*.fa
+*.fasta
+*.fna
+*.faa
+*.gfa
+*.m8
+*.tsv.gz
+*.biom
+*.qza
+*.qzv
+
+# Generated analysis output
+results/
+outputs/
+reports/generated/
+*.h5ad
+*.rds
+
+# Model and feature artifacts
+models/
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+*.sav
+
+# Experiment tracking and pipeline work directories
+mlruns/
+mlflow.db
+.dvc/cache/
+.dvc/tmp/
+work/
+.nextflow/
+.nextflow.log*
+.snakemake/
+singularity/
+
+# Frontend
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+*.log
+logs/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
